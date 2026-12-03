@@ -23,7 +23,7 @@
 
 ## Workflow preview
 
-<!-- RYZE_VIDEO_ATTACHMENT -->
+https://github.com/user-attachments/assets/0c6576e4-0b85-44b8-8100-50c77065543f
 
 <p align="center"><img src="assets/features/skill-and-ryze.gif" width="1280" height="640" alt="Ryze AI - Facebook Ads MCP skills for Claude workflow comparison"></p>
 
