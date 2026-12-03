@@ -1,0 +1,67 @@
+Day,Campaign name,Campaign delivery,Budget,Budget type,Ends,Amount spent (EUR),Results,Result indicator,Cost per result
+2026-11-01,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,244.00,10,actions:offsite_conversion.fb_pixel_purchase,24.40
+2026-11-01,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,60.00,3,actions:offsite_conversion.fb_pixel_purchase,20.00
+2026-11-01,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,99.00,2,actions:offsite_conversion.fb_pixel_purchase,49.50
+2026-11-01,Brand video - Reach,Off,80.00,Daily,Ongoing,80.00,21000,reach,0.0038
+2026-11-02,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,246.00,10,actions:offsite_conversion.fb_pixel_purchase,24.60
+2026-11-02,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,64.00,3,actions:offsite_conversion.fb_pixel_purchase,21.33
+2026-11-02,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,100.00,2,actions:offsite_conversion.fb_pixel_purchase,50.00
+2026-11-02,Brand video - Reach,Off,80.00,Daily,Ongoing,80.00,21150,reach,0.0038
+2026-11-03,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,249.00,11,actions:offsite_conversion.fb_pixel_purchase,22.64
+2026-11-03,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,58.00,3,actions:offsite_conversion.fb_pixel_purchase,19.33
+2026-11-03,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,98.00,2,actions:offsite_conversion.fb_pixel_purchase,49.00
+2026-11-03,Brand video - Reach,Off,80.00,Daily,Ongoing,80.00,21300,reach,0.0038
+2026-11-04,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,241.00,10,actions:offsite_conversion.fb_pixel_purchase,24.10
+2026-11-04,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,66.00,3,actions:offsite_conversion.fb_pixel_purchase,22.00
+2026-11-04,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,100.00,2,actions:offsite_conversion.fb_pixel_purchase,50.00
+2026-11-04,Brand video - Reach,Off,80.00,Daily,Ongoing,80.00,21000,reach,0.0038
+2026-11-05,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,247.00,10,actions:offsite_conversion.fb_pixel_purchase,24.70
+2026-11-05,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,62.00,3,actions:offsite_conversion.fb_pixel_purchase,20.67
+2026-11-05,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,99.00,2,actions:offsite_conversion.fb_pixel_purchase,49.50
+2026-11-05,Brand video - Reach,Off,80.00,Daily,Ongoing,80.00,21150,reach,0.0038
+2026-11-06,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,245.00,10,actions:offsite_conversion.fb_pixel_purchase,24.50
+2026-11-06,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,61.00,3,actions:offsite_conversion.fb_pixel_purchase,20.33
+2026-11-06,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,97.00,2,actions:offsite_conversion.fb_pixel_purchase,48.50
+2026-11-06,Brand video - Reach,Off,80.00,Daily,Ongoing,80.00,21300,reach,0.0038
+2026-11-07,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,243.00,10,actions:offsite_conversion.fb_pixel_purchase,24.30
+2026-11-07,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,63.00,4,actions:offsite_conversion.fb_pixel_purchase,15.75
+2026-11-07,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,100.00,2,actions:offsite_conversion.fb_pixel_purchase,50.00
+2026-11-07,Brand video - Reach,Off,80.00,Daily,Ongoing,80.00,21000,reach,0.0038
+2026-11-08,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,244.00,10,actions:offsite_conversion.fb_pixel_purchase,24.40
+2026-11-08,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,60.00,3,actions:offsite_conversion.fb_pixel_purchase,20.00
+2026-11-08,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,99.00,2,actions:offsite_conversion.fb_pixel_purchase,49.50
+2026-11-08,Brand video - Reach,Off,80.00,Daily,Ongoing,80.00,21150,reach,0.0038
+2026-11-09,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,246.00,10,actions:offsite_conversion.fb_pixel_purchase,24.60
+2026-11-09,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,64.00,3,actions:offsite_conversion.fb_pixel_purchase,21.33
+2026-11-09,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,100.00,2,actions:offsite_conversion.fb_pixel_purchase,50.00
+2026-11-10,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,249.00,11,actions:offsite_conversion.fb_pixel_purchase,22.64
+2026-11-10,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,58.00,3,actions:offsite_conversion.fb_pixel_purchase,19.33
+2026-11-10,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,98.00,2,actions:offsite_conversion.fb_pixel_purchase,49.00
+2026-11-11,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,241.00,10,actions:offsite_conversion.fb_pixel_purchase,24.10
+2026-11-11,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,66.00,3,actions:offsite_conversion.fb_pixel_purchase,22.00
+2026-11-11,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,100.00,3,actions:offsite_conversion.fb_pixel_purchase,33.33
+2026-11-12,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,247.00,10,actions:offsite_conversion.fb_pixel_purchase,24.70
+2026-11-12,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,62.00,3,actions:offsite_conversion.fb_pixel_purchase,20.67
+2026-11-12,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,149.00,3,actions:offsite_conversion.fb_pixel_purchase,49.67
+2026-11-13,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,245.00,10,actions:offsite_conversion.fb_pixel_purchase,24.50
+2026-11-13,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,61.00,3,actions:offsite_conversion.fb_pixel_purchase,20.33
+2026-11-13,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,150.00,3,actions:offsite_conversion.fb_pixel_purchase,50.00
+2026-11-14,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,243.00,10,actions:offsite_conversion.fb_pixel_purchase,24.30
+2026-11-14,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,63.00,4,actions:offsite_conversion.fb_pixel_purchase,15.75
+2026-11-14,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,148.00,3,actions:offsite_conversion.fb_pixel_purchase,49.33
+2026-11-15,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,244.00,10,actions:offsite_conversion.fb_pixel_purchase,24.40
+2026-11-15,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,60.00,3,actions:offsite_conversion.fb_pixel_purchase,20.00
+2026-11-15,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,150.00,3,actions:offsite_conversion.fb_pixel_purchase,50.00
+2026-11-15,Black Friday - Lifetime,Active,3000.00,Lifetime,2026-11-30,140.00,5,actions:offsite_conversion.fb_pixel_purchase,28.00
+2026-11-16,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,246.00,10,actions:offsite_conversion.fb_pixel_purchase,24.60
+2026-11-16,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,64.00,3,actions:offsite_conversion.fb_pixel_purchase,21.33
+2026-11-16,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,149.00,3,actions:offsite_conversion.fb_pixel_purchase,49.67
+2026-11-16,Black Friday - Lifetime,Active,3000.00,Lifetime,2026-11-30,150.00,5,actions:offsite_conversion.fb_pixel_purchase,30.00
+2026-11-17,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,249.00,11,actions:offsite_conversion.fb_pixel_purchase,22.64
+2026-11-17,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,58.00,3,actions:offsite_conversion.fb_pixel_purchase,19.33
+2026-11-17,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,147.00,3,actions:offsite_conversion.fb_pixel_purchase,49.00
+2026-11-17,Black Friday - Lifetime,Active,3000.00,Lifetime,2026-11-30,160.00,6,actions:offsite_conversion.fb_pixel_purchase,26.67
+2026-11-18,Prospecting - Advantage+ Sales,Active,250.00,Daily,Ongoing,241.00,10,actions:offsite_conversion.fb_pixel_purchase,24.10
+2026-11-18,Retargeting - Site visitors 30d,Active,120.00,Daily,Ongoing,66.00,3,actions:offsite_conversion.fb_pixel_purchase,22.00
+2026-11-18,Lookalike - Purchasers 1%,Active,150.00,Daily,Ongoing,150.00,4,actions:offsite_conversion.fb_pixel_purchase,37.50
+2026-11-18,Black Friday - Lifetime,Active,3000.00,Lifetime,2026-11-30,150.00,5,actions:offsite_conversion.fb_pixel_purchase,30.00

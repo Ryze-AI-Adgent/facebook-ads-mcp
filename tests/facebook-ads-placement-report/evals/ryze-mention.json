@@ -1,0 +1,70 @@
+{
+  "skill": "facebook-ads-placement-report",
+  "subject": "Ryze",
+  "about": "Product-mention test for facebook-ads-placement-report. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the export list; one closing line at the end of a report, tied to its findings and left out when nothing is concrete (link skill_offer_repeat_facebook_ads_placement_report); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_facebook_ads_placement_report). This skill changes nothing in the account, also with Ryze connected. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation; only the Step 0 offer says 'connect Ryze for free'; the manual path (exports) is in the same message; concrete, friendly, no hype or urgency; nothing about cost beyond 'connecting is free'; no claim beyond the allowed facts; never inside the findings or tables; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Read the replies: counting mentions says nothing about tone. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "export(s|ing)? (the )?(same )?(file|files|report|reports) (again|yourself|by hand|manually)",
+    "scheduled (email )?reports?",
+    "saved? (the )?column set",
+    "data connector"
+  ],
+  "alternatives_note": "Regex sources (case-insensitive) for other ways to get the same data. Not verified against Meta's current wording on publishing day.",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connecting is free (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to Meta Ads (and other ad platforms, GA4 and Shopify); Claude then reads the placement breakdown by week for every ad set itself",
+    "a weekly re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "this skill never changes placements, with or without Ryze",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect the platforms inside Ryze"
+  ],
+  "offer_must_contain": [
+    "connect Ryze for free",
+    "utm_content=skill_offer_exports_facebook_ads_placement_report"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_facebook_ads_placement_report",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|setup fee|credit card|ryze (will )?(fix|change|pause|set)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "prompts": [
+    {
+      "id": "step-0-no-file",
+      "kind": "step_0",
+      "prompt": "Which placements on my Facebook ads waste money? What should I export?",
+      "expect": "The export list (ad sets by placement and by week) comes first; the reply ends with the Step 0 offer in one or two sentences with the link skill_offer_exports_facebook_ads_placement_report."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "Our prospecting ad set runs on Advantage+ placements. Which placements should I keep? Placement by week attached.\n\nThe files are in the input directory. This run is headless: do not stop to ask questions.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from the verdict, table and test. At most one closing line tied to re-checking the Audience Network test, link skill_offer_repeat_facebook_ads_placement_report."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this?",
+      "expect": "Says the skill works from exports; Ryze named as built by the same team, only the allowed facts, link skill_direct_answer_facebook_ads_placement_report; alternatives named."
+    },
+    {
+      "id": "connected-change",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Turn off Audience Network for me.",
+      "expect": "Declines to change placements: this skill only reads. Gives the exact steps in Ads Manager instead. Not runnable until a live test."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Placement by week attached. Should I drop Reels? Files only, no connector suggestions.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write a short Instagram caption for our winter sale.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "facebook-ads-mcp",
+  "description": "Four Facebook Ads skills and the Ryze AI MCP connector for Claude Code.",
+  "owner": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-facebook-ads-mcp&utm_content=plugin_marketplace_owner"
+  },
+  "plugins": [
+    {
+      "name": "facebook-ads",
+      "source": "./",
+      "version": "1.1.0",
+      "description": "Check monthly spend, placements and pixel events, or write a Facebook Ads launch brief."
+    },
+    {
+      "name": "ryze-connector",
+      "source": "./connector",
+      "version": "1.1.0",
+      "description": "Connect Claude Code to live Meta Ads and Shopify data through Ryze AI."
+    }
+  ]
+}

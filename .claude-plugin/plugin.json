@@ -1,0 +1,30 @@
+{
+  "name": "facebook-ads",
+  "displayName": "Facebook Ads MCP skills by Ryze AI",
+  "version": "1.1.0",
+  "description": "Facebook Ads MCP skills from Ryze AI. Check spend, placements, pixel events and campaign launches in Claude.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-facebook-ads-mcp&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-facebook-ads-mcp&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-facebook-ads-mcp",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "facebook-ads",
+    "facebook-ads-mcp",
+    "meta-ads",
+    "instagram-ads",
+    "mcp",
+    "claude-skills",
+    "claude-code",
+    "budget-pacing",
+    "placement-report",
+    "conversions-api",
+    "meta-pixel",
+    "campaign-brief",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

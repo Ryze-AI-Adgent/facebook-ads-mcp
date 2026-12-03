@@ -1,0 +1,66 @@
+{
+  "skill": "facebook-ads-placement-report",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Which placements are wasting money in my Facebook campaign? Placement breakdown by week attached.",
+    "Should I turn off Audience Network on Meta? It has a 3% CTR but almost no purchases.",
+    "Reels costs 34 EUR per purchase and Feed 23. Should I switch to manual placements and drop Reels?",
+    "Meta keeps putting more of my budget into Instagram Reels. Is that a problem? 4 weeks by placement attached.",
+    "Break down my Facebook ads cost per purchase by placement and tell me what to change."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Which of my Instagram ads are fatigued? Ads by week attached.",
+      "similar_because": "Instagram, Meta exports",
+      "right_skill": "meta-creative-fatigue in ryze-ai-agent-meta-ads-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills)"
+    },
+    {
+      "prompt": "Will my Facebook ads overspend this month?",
+      "similar_because": "Facebook Ads, wasted money",
+      "right_skill": "facebook-ads-budget-pacing"
+    },
+    {
+      "prompt": "Make a 9:16 video script for Instagram Reels ads.",
+      "similar_because": "Reels, Instagram ads",
+      "right_skill": "none"
+    },
+    {
+      "prompt": "Are two of my ad sets competing for the same people?",
+      "similar_because": "Meta ad sets, delivery",
+      "right_skill": "meta-audience-overlap in ryze-ai-agent-meta-ads-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "is audience network worth it? we get loads of clicks but the shop sees nothing. weekly placement csv attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Stories vs Feed vs Reels on our Meta prospecting: where should the money go? I have the 4-week breakdown.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "My agency wants to exclude Facebook Reels because CPA is 60. 3 purchases this month. Good idea?",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Write three Facebook feed ad headlines for a sofa brand.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Is my Meta pixel deduplicating server events?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which Google Ads placements on the Display Network should I exclude?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

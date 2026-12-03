@@ -1,0 +1,48 @@
+{
+  "id": "L16",
+  "title": "Facebook Ads placement report",
+  "prompt": "Which placement needs a separate test?",
+  "left_title": "Skill alone",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Export weekly ad-set placement rows",
+    "Keep four closed weeks and purchases",
+    "Attach the CSV and run the review"
+  ],
+  "right_steps": [
+    "Connect Meta Ads in Ryze",
+    "Ask for the same ad-set placement rows"
+  ],
+  "left_note": "Fictional purchases at the ad-set level.",
+  "right_note": "Illustrative after setup. Same synthetic data shown.",
+  "right_kind": "documented",
+  "result_title": "Test without Audience Network",
+  "rows": [
+    [
+      "Ad set CPA",
+      "EUR 30.70"
+    ],
+    [
+      "Audience Network CPA",
+      "EUR 280.00"
+    ],
+    [
+      "Instagram Reels",
+      "Keep"
+    ]
+  ],
+  "evidence": "README.md; examples/real-run-placement-report.md; connector/README.md",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "adset-by-placement-by-week.csv"
+  ],
+  "left_origin": "Meta Ads Manager export",
+  "left_target": "Attach weekly placement CSV",
+  "left_button": "Compare placement CPA",
+  "right_actor": "Ryze AI · Meta Ads",
+  "right_state": "Connected in example",
+  "right_button": "Request placement report",
+  "right_progress": "Reading ad sets and placement spend",
+  "right_done": "Audience Network flagged for a test"
+}

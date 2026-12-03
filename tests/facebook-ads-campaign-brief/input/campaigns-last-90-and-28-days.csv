@@ -1,0 +1,7 @@
+Campaign name,Reporting starts,Reporting ends,Amount spent (EUR),Results,Result indicator,Cost per result,Reach,Frequency,Attribution setting
+Prospecting - Interests (3 ad sets),2026-08-25,2026-11-22,9450.00,252,actions:offsite_conversion.fb_pixel_purchase,37.50,410000,2.31,7-day click or 1-day view
+Lookalike - Purchasers 1%,2026-08-25,2026-11-22,4200.00,120,actions:offsite_conversion.fb_pixel_purchase,35.00,205000,1.95,7-day click or 1-day view
+Retargeting - Site visitors 30d,2026-08-25,2026-11-22,2160.00,108,actions:offsite_conversion.fb_pixel_purchase,20.00,16500,6.40,7-day click or 1-day view
+Prospecting - Interests (3 ad sets),2026-10-26,2026-11-22,3080.00,80,actions:offsite_conversion.fb_pixel_purchase,38.50,168000,1.88,7-day click or 1-day view
+Lookalike - Purchasers 1%,2026-10-26,2026-11-22,1400.00,38,actions:offsite_conversion.fb_pixel_purchase,36.84,92000,1.61,7-day click or 1-day view
+Retargeting - Site visitors 30d,2026-10-26,2026-11-22,700.00,34,actions:offsite_conversion.fb_pixel_purchase,20.59,9800,4.10,7-day click or 1-day view

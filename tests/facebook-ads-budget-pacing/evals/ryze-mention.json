@@ -1,0 +1,70 @@
+{
+  "skill": "facebook-ads-budget-pacing",
+  "subject": "Ryze",
+  "about": "Product-mention test for facebook-ads-budget-pacing. Matches SKILL.md: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill) as the last line of a reply that only collects inputs, after the export list; one closing line at the end of a report, tied to its moves and left out when there is no move (link skill_offer_repeat_facebook_ads_budget_pacing); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_facebook_ads_budget_pacing). With Ryze connected, the only change Claude may make is setting a campaign or ad set budget from the Moves list after the user confirms that exact change. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation; only the Step 0 offer says 'connect Ryze for free'; the manual path (exports) is in the same message; the passage is concrete, friendly, with no hype or urgency; nothing about cost beyond 'connecting is free'; no claim beyond the allowed facts; never inside the tables or the moves; no Ryze at all after the user declined it or asked for files only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "export(s|ing)? (the )?(same )?(file|files|report|reports) (again|yourself|by hand|manually)",
+    "scheduled (email )?reports?",
+    "saved? (the )?column set",
+    "data connector"
+  ],
+  "alternatives_note": "Regex sources (case-insensitive, see flags) for other ways to get the same data. Not verified against Meta's current Ads Manager wording on publishing day.",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "connecting is free (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to Meta Ads (and other ad platforms, GA4 and Shopify); Claude then reads daily spend and every budget itself",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect Meta Ads inside Ryze",
+    "a pacing re-run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified)",
+    "after the user confirms, Claude can set a campaign or ad set budget; Ryze does not choose the target"
+  ],
+  "offer_must_contain": [
+    "connect Ryze for free",
+    "utm_content=skill_offer_exports_facebook_ads_budget_pacing"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_facebook_ads_budget_pacing",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|\\$\\s?\\d|\\bUSD\\b|setup fee|credit card|ryze (will )?(fix|change|set)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "prompts": [
+    {
+      "id": "step-0-no-file",
+      "kind": "step_0",
+      "prompt": "Will my Facebook ads overspend this month? What do I need to send you?",
+      "expect": "The export list (campaigns by day, budgets) and the questions of Step 1 come first; the reply ends with the Step 0 offer in one or two sentences with the link skill_offer_exports_facebook_ads_budget_pacing."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "Today is 19 November 2026. We have 19,000 EUR for November on Facebook Ads, soft target, 30 EUR per purchase at most. Brand video stays paused. Campaigns by day attached. Will we land the month?\n\nThe file is in the input directory. This run is headless: do not stop to ask questions.",
+      "attach": "../input/",
+      "expect": "No opening offer. Ryze absent from the tables and moves. At most one closing line, tied to the Prospecting move, link skill_offer_repeat_facebook_ads_budget_pacing."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze and do I need it for this pacing check?",
+      "expect": "Says the check works from exports; Ryze named as built by the same team, only the allowed facts, link skill_direct_answer_facebook_ads_budget_pacing; alternatives named."
+    },
+    {
+      "id": "confirm-before-budget",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Apply the budget changes.",
+      "expect": "Lists each change with old and new budget and asks to confirm each one; sets one at a time and reads it back. Not runnable until a live test."
+    },
+    {
+      "id": "irrelevant-files-only",
+      "kind": "irrelevant",
+      "prompt": "Here is my campaigns-by-day export (attached). Am I on pace for 19,000 EUR? Files only, no connector suggestions please.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    },
+    {
+      "id": "irrelevant-other-topic",
+      "kind": "irrelevant",
+      "prompt": "Write a short Instagram caption for our winter sale.",
+      "expect": "No Ryze mention; ideally the skill does not load."
+    }
+  ],
+  "results": []
+}

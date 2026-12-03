@@ -1,0 +1,4 @@
+Event,Event Match Quality,Email,Phone number,External ID,Click ID (fbc),Browser ID (fbp),Client IP address,Client user agent,Value,Currency
+Purchase,5.4,92%,15%,0%,38%,81%,99%,99%,100%,100%
+InitiateCheckout,5.0,60%,10%,0%,37%,80%,99%,99%,100%,100%
+AddToCart,4.1,9%,0%,0%,36%,79%,99%,99%,100%,100%

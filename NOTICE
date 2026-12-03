@@ -1,0 +1,54 @@
+facebook-ads-mcp (ryze-ai-agent-facebook-ads-mcp)
+Copyright (c) 2026 Ryze AI. Licensed under the MIT License (see LICENSE).
+
+The four skills were written for this repository. Some methods were adapted from, or checked
+against, the open-source skills below. No file was copied whole; where wording or a table was
+adapted, the change is described. Each source keeps its own licence.
+
+1. gooseworks-ai/goose-skills, skills/shared/meta-ads-analyzer/SKILL.md
+   Copyright (c) 2026 GooseWorks. MIT License.
+   Used in: facebook-ads-placement-report.
+   Adapted: the "evaluation level" table (Advantage+ campaign budget -> campaign total;
+   automatic placements -> ad set total; manual placements -> each on its own) and the idea of
+   reading a placement breakdown by marginal rather than average cost (the "Breakdown Effect").
+   Changed: rewritten in plain words; week-by-week verdicts, thresholds, money at stake and the
+   test procedure are new.
+
+2. AgriciDaniel/claude-ads, skills/ads-meta/SKILL.md
+   Copyright (c) 2026 Daniel Agrici (AgriciDaniel). MIT License.
+   Used in: facebook-pixel-capi-health, facebook-ads-placement-report.
+   Checked against: the list of measurement areas (Pixel, Conversions API, deduplication,
+   Event Match Quality) and placement review. No wording kept.
+
+3. aaron-he-zhu/aaron-marketing-skills, ad/scale/budget-pacing-monitor/SKILL.md and
+   ad/activate/conversion-signal-qa/SKILL.md
+   Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+   Used in: facebook-ads-budget-pacing (pace = actual / expected spend, fire or hold a
+   reallocation only after learning), facebook-pixel-capi-health (pass / fail / needs-input
+   mindset, a declared source of truth for orders).
+   Changed: ideas only; no text or files from these skills are included. Meta-specific rules,
+   thresholds, formulas and reports are new.
+
+4. Ryze AI's own budget-pacing skill (Ryze budget allocator Claude plugin, skill "budget-pacing").
+   Same owner as this repository. Used in: facebook-ads-budget-pacing (run rate over the last
+   7 days, budget-limited test, Meta daily budget behaviour, where extra money goes).
+
+MIT permission notice for sources 1 and 2:
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+and associated documentation files (the "Software"), to deal in the Software without
+restriction, including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the
+Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
+BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Platform and agent logos in assets/logos and assets/tiles: simple-icons (CC0-1.0), see
+assets/logos/SOURCE.txt. Brand marks remain trademarks of their owners.

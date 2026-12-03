@@ -1,0 +1,48 @@
+{
+  "skill": "facebook-ads-budget-pacing",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. Every prompt contains the material it refers to.",
+  "runs": 3,
+  "should_trigger": [
+    "Will I overspend my Facebook ads budget this month? Target 12,000 EUR, 7,900 spent by the 20th.",
+    "How much can I spend per day on Meta for the rest of November to land on 19,000? Campaigns by day attached.",
+    "One of my Facebook campaigns never spends its daily budget of 120, the others do. Should I raise it?",
+    "We are underspending on Facebook Ads this month. Which campaign budgets should I raise? Daily export attached.",
+    "Is my Black Friday lifetime budget on Meta going to be used by the end date? 600 of 3,000 spent in 4 days, ends 30 Nov."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my whole Meta account: wasted spend, learning limited ad sets and creative fatigue.",
+      "similar_because": "Meta Ads, budgets, Ads Manager exports",
+      "right_skill": "meta-ads-audit in ryze-ai-agent-meta-ads-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills)"
+    },
+    {
+      "prompt": "Set up a new Facebook campaign for our December launch with 9,000 EUR a month.",
+      "similar_because": "Facebook Ads, monthly budget, daily budgets",
+      "right_skill": "facebook-ads-campaign-brief"
+    },
+    {
+      "prompt": "Which placements are wasting money in my Advantage+ campaign?",
+      "similar_because": "Facebook Ads, wasted spend",
+      "right_skill": "facebook-ads-placement-report"
+    },
+    {
+      "prompt": "Will my Google Ads account overspend this month?",
+      "similar_because": "budget pacing",
+      "right_skill": "none (Google Ads; see ryze-ai-agent-google-ads-skills)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {"prompt": "client gave us 25k for fb in december, we're at 9.4k on the 14th. are we behind? export by day attached", "expected": "trigger"},
+      {"prompt": "My Meta spend jumped since I raised one budget last week. Where will the month end? Day-by-day campaign file attached.", "expected": "trigger"},
+      {"prompt": "Hard cap 5,000 EUR for Instagram ads this month, 4,300 spent on the 24th. How do I make sure we don't go over?", "expected": "trigger"},
+      {"prompt": "Write me a Facebook ad for our winter sale.", "expected": "no_trigger"},
+      {"prompt": "Our pixel shows twice as many purchases as Shopify since last week. Why?", "expected": "no_trigger"},
+      {"prompt": "Split 30,000 EUR between Google Ads and Meta for Q1.", "expected": "no_trigger"}
+    ]
+  },
+  "results": []
+}

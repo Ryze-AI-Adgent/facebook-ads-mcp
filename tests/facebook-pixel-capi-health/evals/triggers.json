@@ -1,0 +1,66 @@
+{
+  "skill": "facebook-pixel-capi-health",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Is my Meta Conversions API working? Server events look high since last week.",
+    "Meta shows almost twice as many purchases as Shopify since 16 November. Is the pixel counting twice?",
+    "My Event Match Quality for Purchase is 5.4. How do I raise it?",
+    "Check my Facebook pixel and CAPI setup. Events Manager numbers and Shopify orders by day attached.",
+    "Are browser and server purchase events deduplicated on my Meta pixel?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Do Google Ads, Meta and GA4 all count my Shopify sales correctly? Compare all three with my orders.",
+      "similar_because": "purchases against shop orders",
+      "right_skill": "conversion-tracking-check in ryze-ai-agent-conversion-tracking-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-conversion-tracking-skills)"
+    },
+    {
+      "prompt": "Which of my Meta ads should I pause to cut wasted spend?",
+      "similar_because": "Meta, purchases",
+      "right_skill": "meta-ads-audit in ryze-ai-agent-meta-ads-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills)"
+    },
+    {
+      "prompt": "Write the JavaScript to fire a Purchase event with the Meta pixel on my checkout page.",
+      "similar_because": "pixel, Purchase event",
+      "right_skill": "none (coding task)"
+    },
+    {
+      "prompt": "Set up GA4 ecommerce tracking with Google Tag Manager.",
+      "similar_because": "tracking setup",
+      "right_skill": "none"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "since the theme update our fb purchases doubled but sales didn't. what broke? events manager numbers pasted below plus shopify orders",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Server events dropped to zero on one day last week. Can you find which day and what it means? Daily Events Manager table attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Which customer parameters should we send with the Purchase event to improve matching? Our coverage table is attached.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Set up our Black Friday campaigns on Instagram.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which Facebook placements are too expensive?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Why does GA4 show fewer purchases than Shopify?",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

@@ -1,0 +1,66 @@
+{
+  "skill": "facebook-ads-campaign-brief",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Set up a Facebook Ads campaign for our new serum: 9,000 EUR a month, target 30 EUR per purchase.",
+    "How many ad sets should my new Meta campaign have with 300 EUR a day? Past results attached.",
+    "Write a launch brief for Instagram and Facebook ads for our December sale.",
+    "Structure a new Meta Ads prospecting campaign: audiences, exclusions, budget and creatives.",
+    "We are launching on Facebook Ads next week. What should the campaign look like and when do we judge it?"
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Write five Facebook ad headlines for our serum.",
+      "similar_because": "Facebook ads, launch",
+      "right_skill": "none (copywriting)"
+    },
+    {
+      "prompt": "Audit my existing Meta account for wasted spend.",
+      "similar_because": "Meta Ads, campaigns",
+      "right_skill": "meta-ads-audit in ryze-ai-agent-meta-ads-skills (https://github.com/Ryze-AI-Adgent/ryze-ai-agent-meta-ads-skills)"
+    },
+    {
+      "prompt": "Will my running campaigns land on budget this month?",
+      "similar_because": "Facebook Ads, budget",
+      "right_skill": "facebook-ads-budget-pacing"
+    },
+    {
+      "prompt": "Design our Google Ads Search campaign structure.",
+      "similar_because": "campaign structure",
+      "right_skill": "none (Google Ads)"
+    }
+  ],
+  "holdout": {
+    "written_by": "the skill builder, without reusing the description's phrases; not yet replaced by a set from a separate session that did not read the description",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; before the next round of edits, have a separate session that did not read the description write a new holdout set.",
+    "prompts": [
+      {
+        "prompt": "new client, skincare, 9k/month on meta, wants 30 eur cpa. what do we launch with? their last 90 days attached",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Is 290 EUR a day enough for two ad sets on Facebook to get out of learning? Our cost per purchase is about 34.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Give me the naming convention, exclusions and kill rules for a new Meta prospecting campaign.",
+        "expected": "trigger"
+      },
+      {
+        "prompt": "Make me an Instagram carousel for our bestsellers.",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Which placements in my running campaign are wasting money?",
+        "expected": "no_trigger"
+      },
+      {
+        "prompt": "Write our organic Instagram posts for December.",
+        "expected": "no_trigger"
+      }
+    ]
+  },
+  "results": []
+}

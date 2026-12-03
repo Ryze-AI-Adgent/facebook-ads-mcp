@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Skill alone vs skill + Ryze</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:640px;font-family:"Segoe UI",system-ui,sans-serif;background:#f4f2ec;overflow:hidden;color:#1f1f22}
+.panel{position:absolute;top:0;width:640px;height:640px;padding:18px 26px;overflow:hidden}
+#L{left:0}#R{left:640px;background:linear-gradient(160deg,#fff6f1,#fde8dd)}
+.divider{position:absolute;left:639px;top:30px;width:2px;height:580px;background:#e3dfd5}
+.cap{font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8a8780;display:flex;align-items:center;gap:10px;height:30px}
+#R .cap{color:#e0602f}.cap img{height:22px;border-radius:5px}
+.eff{margin-left:auto;text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700;border-radius:20px;padding:4px 12px;background:#fff;border:1.5px solid #e3dfd5;color:#555}
+#R .eff{border-color:#ffd2bf;color:#e0602f}
+.win{position:absolute;left:26px;width:588px;background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(40,30,20,.10);overflow:hidden}
+.bar{height:30px;background:#f7f6f2;border-bottom:1px solid #ece9e1;display:flex;align-items:center;padding:0 12px;gap:6px;font-size:12.5px;color:#8a8780}
+.bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.bar img{width:15px;height:15px;border-radius:3px;margin-left:8px}
+.sample{margin-left:auto;font-size:11px;color:#a29f97;border:1px solid #e6e2d8;border-radius:10px;padding:1px 8px;background:#fff}
+.tools{display:flex;gap:6px;padding:10px 12px 4px}
+.tb{font-size:12px;font-weight:600;border:1.5px solid #d6d2c8;border-radius:7px;padding:3px 9px;color:#333;background:#fff}
+.tb.act{border-color:#0866ff;color:#0657d6;background:#f0f5ff}
+.grid{margin:6px 12px;font-size:12px;color:#666}
+.grid div{display:flex;justify-content:space-between;border-bottom:1px solid #f0ede6;padding:4px 2px}
+.menu{position:absolute;left:12px;top:66px;background:#fff;border:1px solid #e3dfd5;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.12);font-size:12px;width:150px;z-index:5}
+.menu div{padding:5px 10px}.menu .hl{background:#eaf1fe;color:#0657d6;font-weight:600}
+.dl{position:absolute;left:0;right:0;bottom:0;height:30px;border-top:1px solid #ece9e1;background:#fafaf7;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:11.5px;color:#777}
+.file{display:inline-flex;align-items:center;gap:5px;border:1.5px solid #e6e2d8;border-radius:8px;padding:3px 8px;font-size:12px;background:#fff;color:#222}
+.file b{background:#2e7d32;color:#fff;font-size:8.5px;border-radius:3px;padding:1px 3px}
+.cursor{position:absolute;width:20px;height:20px;z-index:50}
+.chat{padding:8px 14px 0}
+.ub{margin-left:auto;max-width:400px;background:#f1efe8;border-radius:14px;padding:7px 12px;font-size:13.5px;width:fit-content;min-height:32px}
+.rb{display:flex;gap:9px;margin-top:8px}.rb img{width:24px;height:24px;border-radius:6px}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 0;color:#2e9e5b}
+.step .s{width:13px;height:13px;border-radius:50%;border:2.5px solid #e9b39f;border-top-color:#d97757;display:inline-block}
+.step .c{width:15px;height:15px;border-radius:50%;background:#2ec46b;color:#fff;font-size:10px;display:inline-flex;align-items:center;justify-content:center}
+.rep{margin-top:6px;border:1.5px solid #f1dfd5;border-radius:12px;padding:8px 10px;background:#fff;width:530px}
+.kpis{display:flex;gap:8px;margin-bottom:6px}
+.kpi{flex:1;border:1px solid #f1e6df;border-radius:9px;padding:4px 8px;background:#fffaf7}.kl{font-size:10.5px;color:#888}.kv{font-size:17px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td{padding:3px 4px;border-bottom:1px solid #f0ede6;white-space:nowrap}td.n{text-align:right}
+.pill{display:inline-block;border-radius:20px;padding:1px 8px;font-size:11px;font-weight:600}
+.ok{background:#e4f4ea;color:#21804a}.bad{background:#fde7e2;color:#c8412f}.warn{background:#fff3d6;color:#a26b00}
+.conn{margin:8px 14px 0;border:1.5px solid #f1dfd5;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;background:#fff;font-size:13px}
+.conn img{width:30px;height:30px;border-radius:7px}.conn .sub{font-size:11px;color:#999}
+.live{margin-left:auto;font-size:12px;font-weight:700;color:#21804a;display:flex;align-items:center;gap:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:#2ec46b;box-shadow:0 0 0 4px rgba(46,196,107,.18);display:inline-block}
+.ask{margin-top:8px;border:1.5px solid #ffd2bf;border-radius:12px;padding:8px 10px;background:#fff;font-size:13px;width:530px}
+.btns{display:flex;gap:8px;margin-top:6px}.bt{font-size:12px;font-weight:700;border-radius:8px;padding:4px 12px;border:1.5px solid #e3dfd5;color:#555;background:#fff}
+.bt.go{background:#ff6b35;border-color:#ff6b35;color:#fff}
+.note{position:absolute;left:26px;width:588px;font-size:13px;font-weight:600;border-radius:10px;padding:7px 12px}
+.hide{opacity:0}
+</style></head>
+<body>
+<div class="panel" id="L">
+  <div class="cap">The skill on its own<span class="eff">Export and upload</span></div>
+  <div class="win" style="top:54px;height:196px">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><img src="anim/meta.png" alt="">Ads Manager · Campaigns<span class="sample">sample data</span></div>
+    <div class="tools"><span class="tb" id="bBreak">Breakdown</span><span class="tb">Columns: Pacing</span><span class="tb" id="bExp">Export</span></div>
+    <div class="menu hide" id="menu"><div>By delivery</div><div class="hl">By time &gt; Day</div><div>By action</div></div>
+    <div class="grid"><div><span>Prospecting - Advantage+ Sales</span><span>4,410.00</span></div><div><span>Lookalike - Purchasers 1%</span><span>2,133.00</span></div><div><span>Retargeting - Site visitors 30d</span><span>1,116.00</span></div></div>
+    <div class="dl">Downloads <span class="file hide" id="f1"><b>CSV</b>campaigns-by-day.csv</span></div>
+  </div>
+  <div class="win" style="top:266px;height:300px">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><img src="anim/claude.png" alt="">Claude · facebook-ads-budget-pacing</div>
+    <div class="chat">
+      <div class="ub hide" id="lu"><span class="file" style="margin-right:6px"><b>CSV</b>campaigns-by-day.csv</span><span id="lut"></span></div>
+      <div class="rb hide" id="lr"><img src="anim/claude.png" alt=""><div class="rep">
+        <div class="kpis"><div class="kpi"><div class="kl">Projected end</div><div class="kv">EUR 16,771</div></div><div class="kpi"><div class="kl">Target</div><div class="kv">EUR 19,000</div></div><div class="kpi"><div class="kl">Pace</div><div class="kv" style="color:#c8412f">88.3%</div></div></div>
+        <table>
+          <tr class="hide" id="l1"><td>Prospecting</td><td><span class="pill ok">budget-limited</span></td><td class="n">EUR 250 to 300/day</td></tr>
+          <tr class="hide" id="l2"><td>Retargeting</td><td><span class="pill warn">not budget-limited</span></td><td class="n">keep budget</td></tr>
+          <tr class="hide" id="l3"><td>Lookalike</td><td><span class="pill bad">EUR 47.40 per purchase</span></td><td class="n">no raise</td></tr>
+        </table></div></div>
+    </div>
+  </div>
+  <div class="note hide" id="ln" style="top:580px;background:#fff;border:1.5px solid #e3dfd5;color:#555">Apply the budget in Ads Manager. Export again for the next check.</div>
+  <img class="cursor hide" id="cur" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 1l14 9-6 1.5L7 18z' fill='%23111' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E" alt="">
+</div>
+<div class="divider"></div>
+<div class="panel" id="R">
+  <div class="cap"><img src="anim/logo-sq.png" alt="">Skill + Ryze AI<span class="eff">Read from Meta Ads</span></div>
+  <div class="win" style="top:54px;height:566px">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><img src="anim/claude.png" alt="">Claude · facebook-ads-budget-pacing<span class="sample">sample data</span></div>
+    <div class="conn"><img src="anim/logo-sq.png" alt=""><div>Ryze AI connector<div class="sub">Meta Ads connected</div></div><span class="live"><i></i>Illustrated workflow</span></div>
+    <div class="chat">
+      <div class="ub" id="ru"><span id="rut"></span></div>
+      <div class="rb hide" id="rs"><img src="anim/claude.png" alt=""><div>
+        <div class="step hide" id="s1"><span class="s" id="s1i"></span><span>Reading daily spend for 5 campaigns</span></div>
+        <div class="step hide" id="s2"><span class="s" id="s2i"></span><span>Reading budgets and end dates</span></div>
+        <div class="rep hide" id="rr">
+          <div class="kpis"><div class="kpi"><div class="kl">Projected end</div><div class="kv">EUR 16,771</div></div><div class="kpi"><div class="kl">Target</div><div class="kv">EUR 19,000</div></div><div class="kpi"><div class="kl">Pace</div><div class="kv" style="color:#c8412f">88.3%</div></div></div>
+          <table>
+            <tr class="hide" id="r1"><td>Prospecting</td><td><span class="pill ok">budget-limited</span></td><td class="n">EUR 250 to 300/day</td></tr>
+            <tr class="hide" id="r2"><td>Retargeting</td><td><span class="pill warn">not budget-limited</span></td><td class="n">keep budget</td></tr>
+            <tr class="hide" id="r3"><td>Lookalike</td><td><span class="pill bad">EUR 47.40 per purchase</span></td><td class="n">no raise</td></tr>
+          </table></div>
+        <div class="ask hide" id="ra">Set <b>Prospecting - Advantage+ Sales</b> from EUR 250 to EUR 300 a day?<div class="btns"><span class="bt go" id="rgo">Confirm</span><span class="bt">Not now</span></div></div>
+        <div class="step hide" id="s3"><span class="c">&#10003;</span><span>Meta Ads confirms the EUR 300 daily budget</span></div>
+        <div class="step hide" id="s4" style="color:#e0602f"><span class="c" style="background:#ff6b35">&#8635;</span><span>Repeat the check with fresh spend data</span></div>
+      </div></div>
+    </div>
+  </div>
+  <img class="cursor hide" id="rcur" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 1l14 9-6 1.5L7 18z' fill='%23111' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E" alt="">
+</div>
+<script>
+var t = parseFloat((location.hash.match(/t=([\d.]+)/) || [0, 14])[1]);
+function $(id){return document.getElementById(id);}
+function show(id, from){ if (t >= from) $(id).classList.remove('hide'); }
+function type(id, text, a, b){ var n = t < a ? 0 : t >= b ? text.length : Math.round(text.length * (t - a) / (b - a)); $(id).textContent = text.slice(0, n); }
+function lerp(a, b, x){ return a + (b - a) * Math.max(0, Math.min(1, x)); }
+function cursor(id, path){ // path: [[t,x,y],...]
+  if (t < path[0][0] || t > path[path.length-1][0] + 0.6) return;
+  var el = $(id); el.classList.remove('hide');
+  var p = path[path.length-1];
+  for (var i = 0; i < path.length - 1; i++) if (t >= path[i][0] && t < path[i+1][0]) {
+    var k = (t - path[i][0]) / (path[i+1][0] - path[i][0]);
+    p = [0, lerp(path[i][1], path[i+1][1], k), lerp(path[i][2], path[i+1][2], k)]; break; }
+  el.style.left = p[1] + 'px'; el.style.top = p[2] + 'px';
+}
+// left: export, upload, read, change yourself
+cursor('cur', [[0.3,300,200],[1.2,60,98],[2.0,70,142],[2.6,262,98],[3.2,262,98]]);
+if (t >= 1.2 && t < 2.6) { $('menu').classList.remove('hide'); $('bBreak').classList.add('act'); }
+if (t >= 2.6 && t < 3.4) $('bExp').classList.add('act');
+show('f1', 3.2);
+show('lu', 4.0); type('lut', 'Will we land November? Target 19,000 EUR', 4.2, 5.6);
+show('lr', 6.6); show('l1', 7.2); show('l2', 7.8); show('l3', 8.4);
+show('ln', 9.8);
+// right: ask, Claude pulls, same report, confirm, applied
+type('rut', 'Will we land November? Target 19,000 EUR', 0.4, 1.8);
+show('rs', 2.2); show('s1', 2.2); show('s2', 3.2);
+if (t >= 3.2) { $('s1i').className = 'c'; $('s1i').innerHTML = '&#10003;'; }
+if (t >= 4.2) { $('s2i').className = 'c'; $('s2i').innerHTML = '&#10003;'; }
+show('rr', 4.4); show('r1', 4.9); show('r2', 5.4); show('r3', 5.9);
+show('ra', 7.0);
+cursor('rcur', [[7.6,520,560],[8.8,112,432],[9.2,112,432]]);
+show('s3', 9.6); show('s4', 10.8);
+</script>
+</body></html>
